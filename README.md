@@ -4,7 +4,7 @@ Aplicación web estática para GitHub Pages. No requiere servidor ni instalació
 
 ## Publicar en GitHub Pages
 1. Descomprime `LYRIX.zip`.
-2. Sube `index.html`, `style.css`, `app.js` y `README.md` a la raíz del repositorio.
+2. Sube `index.html`, `style.css`, `app.js`, `studio.js` y `README.md` a la raíz del repositorio.
 3. En GitHub abre **Settings → Pages**.
 4. En **Build and deployment**, elige **Deploy from a branch**, `main` y `/ (root)`.
 5. Guarda y espera a que Pages publique los cambios.
@@ -14,7 +14,8 @@ Aplicación web estática para GitHub Pages. No requiere servidor ni instalació
 - Escribir letra, marcar versos durante la reproducción y editar inicio/fin desde el editor de escenas.
 - Crear y editar escenas sin letra para intros, solos e instrumentales. Elige portada centrada, título/artista, mensaje o fondo limpio.
 - Datos del proyecto: título, artista, créditos y portada.
-- Catorce plantillas: clásica, portada+letra, portada protagonista, cinemática, karaoke, poster, minimal, vertical, enmarcada, texto derecha, texto izquierda, apilada, disco y editorial top.
+- Doce plantillas animadas: Minimal, Cinematic, Karaoke, Retro VHS, Neon, Scrapbook, Kinetic, Spectrum, Typewriter, Split Screen, Dreamy y Editorial.
+- Editor final con línea de tiempo (mover, recortar, dividir, borrar y repartir versos).
 - Animaciones de texto y movimiento de fondo, incluido recorrido diagonal de esquina a esquina.
 - Fondos de diseño incorporados y carga múltiple de imágenes o videos como fondos rotativos.
 - Colores, filtro, tamaño de texto, formato y resolución personalizada.
