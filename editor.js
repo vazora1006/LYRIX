@@ -6,8 +6,12 @@ const redo=()=>{syncTextarea();refreshSilences();draw()};
 function startSil(){if(!audio.duration){$('status').textContent='Primero sube una canción.';return}if(open)return;snap();open={start:audio.currentTime,end:audio.duration};silences.push(open);$('silenceStart').disabled=true;$('silenceEnd').disabled=false;$('status').textContent='Sin letra activo. Termina cuando pulses “Marcar verso”.';redo()}
 function endSil(){const s=open;if(!s)return null;s.end=Math.max(s.start+.1,audio.currentTime);open=null;$('silenceStart').disabled=false;$('silenceEnd').disabled=true;return s}
 $('silenceStart').onclick=$('addBlank').onclick=startSil;$('silenceEnd').onclick=()=>{endSil();redo()};
-const mark=$('markBtn').onclick;$('markBtn').onclick=()=>{snap();const s=endSil();if(!s)return mark();lines.forEach(l=>{if(l.start<=s.start&&(l.end===null||l.end>s.start))l.end=s.start});
-if(lines[0]&&lines[0].start===0&&s.start<.5){lines[0].start=audio.currentTime;lines[0].end=null}else mark();$('status').textContent='Verso marcado.';redo()};
+const mark=$('markBtn').onclick;$('markBtn').onclick=()=>{snap();const s=endSil();if(!s)return mark();const t=audio.currentTime;
+// Tras un "sin letra" siempre entra un verso: el pendiente, el siguiente o el que se interrumpió
+const next=(lines[0]?.start===0&&s.start<.5)?lines[0]:lines.find(l=>l.start===null)||lines.filter(l=>l.start>=s.start).sort((x,y)=>x.start-y.start)[0];
+if(next){lines.forEach(l=>{if(l!==next&&l.start!==null&&l.start<=s.start&&(l.end===null||l.end>s.start))l.end=s.start});next.start=t;if(next.end!==null&&next.end<=t+.2)next.end=null;selectedScene=lines.indexOf(next)}
+else{const last=lines.filter(l=>l.start<=s.start).sort((x,y)=>y.start-x.start)[0];if(last)last.end=null}
+$('status').textContent='Letra de vuelta.';redo()};
 document.querySelector('.editor').insertAdjacentHTML('beforeend',`<div class="tl"><h3>Editor final</h3><div class="tl-bar"><button id="tlPlay" class="main">▶ / Ⅱ</button><button id="tlMark">＋ Marcar verso</button><button id="tlSil">◌ Sin letra</button><button id="tlSplit">✂ Dividir</button><button id="tlCopy">⧉ Duplicar</button><button id="tlDel">🗑 Borrar</button><button id="tlUndo">↶ Deshacer</button><button id="tlSpread">Repartir versos</button><label>Zoom <input id="tlZoom" type="range" min="10" max="120" value="30"></label><button id="tlExport" class="main">Exportar video</button></div>
 <div class="tl-body"><div class="tl-names"><span>Audio</span><span>Letra</span><span>Sin letra</span><span>Fondos</span></div><div class="tl-scroll"><div id="tlTrack"></div></div></div><div id="tlInfo"></div></div>`);
 function head(){const h=$('tlHead');if(h)h.style.left=audio.currentTime*z()+'px'}

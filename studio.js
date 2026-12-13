@@ -27,7 +27,7 @@ const col=$('textColor').value,ac=$('accentColor').value,font=$('fontSelect').va
 const title=$('songTitle').value.trim(),artist=$('artistName').value.trim();
 ctx.save();ctx.clearRect(0,0,W,H);drawBackground(t,W,H);
 const silent=isSilent(t),sc=sceneAt(t),text=silent?($('silenceStyle').value==='message'?$('silenceMessage').value||'♪':''):sc?sc.text:'';
-const age=sc?t-sc.start:9,p=ease(age/.45),prog=sc?clamp((t-sc.start)/Math.max(.5,(sc.end-sc.start)*.9)):0;
+const speed=+($('textSpeed')?.value||1),age=(sc?t-sc.start:9)*speed,p=ease(age/.45),prog=sc?clamp((t-sc.start)/Math.max(.5,(sc.end-sc.start)*.9)*speed):0;
 const paper=(c)=>{ctx.fillStyle=c;ctx.fillRect(0,0,W,H)};
 let box={x:W*.09,y:H*.2,w:W*.82,h:H*.6},align='center';
 const showC=coverImage&&$('showCover').checked;
@@ -43,7 +43,7 @@ if(!silent&&showC&&['split','scrapbook','editorial','cinematic','spectrum'].incl
  box=tall?{x:W*.08,y:H*.6,w:W*.84,h:H*.28}:{x:W*.48,y:H*.25,w:W*.45,h:H*.55};align=tall?'center':'left'}}
 if(k==='dreamy')for(let i=0;i<60;i++){const r=u*(.003+rnd(i)*.018);ctx.fillStyle=`rgba(255,200,240,${.08+rnd(i+3)*.22})`;ctx.shadowColor=ac;ctx.shadowBlur=r*2;ctx.beginPath();ctx.arc(rnd(i+1)*W+Math.sin(t*.4+i)*u*.03,((rnd(i+2)*H-t*u*.012*(1+rnd(i)))%H+H)%H,r,0,7);ctx.fill()}
 ctx.shadowBlur=0;
-const X=(window.EXTRA||{})[k]||{};if(X.bg)X.bg(t,W,H,u,ac);
+const X=(window.EXTRA||{})[k]||{};window.AGE=age;window.SEED=sc?Math.floor(sc.start*10):1;if(X.h)box={x:W*.1,y:H*(.5-X.h/2),w:W*.8,h:H*X.h};if(X.bg)X.bg(t,W,H,u,ac);
 if(k==='spectrum'){if(analyser)analyser.getByteFrequencyData(freq);const n=48,bw=W*.8/n;for(let i=0;i<n;i++){const v=analyser&&!audio.paused?freq[i]/255:.08+.1*Math.abs(Math.sin(t*3+i*.6));ctx.fillStyle=ac;ctx.fillRect(W*.1+i*bw,H*.87-v*H*.17,bw*.6,v*H*.17)}}
 if(silent&&$('silenceStyle').value!=='message'){const m=$('silenceStyle').value;if(m==='cover'&&coverImage)cover((W-u*.4)/2,H*.2,u*.4);if(m!=='clean'){ctx.fillStyle=col;words(title||'Instrumental',{x:W*.1,y:H*(m==='cover'?.66:.4),w:W*.8,h:H*.12},fs,font,'center',(s,x,y)=>ctx.fillText(s,x,y));ctx.fillStyle=ac;ctx.font=`600 ${u*.03}px "DM Sans"`;ctx.textAlign='center';ctx.fillText(artist,W/2,H*(m==='cover'?.83:.58))}}
 else if(text){
