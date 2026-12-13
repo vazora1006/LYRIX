@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LYRIX — Crea tu video lyric</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="#"><span class="logo">L</span> LYRIX</a><span class="tag">TU MÚSICA. TU VIDEO. GRATIS.</span><a class="help" href="#ayuda">¿Cómo funciona?</a></header>
+<main>
+<section class="hero"><div><p class="eyebrow">ESTUDIO DE VIDEO LYRIC</p><h1>Convierte tu canción<br><em>en algo que se vea.</em></h1><p class="sub">Crea videos lyric con tu música, tus palabras y fondos que tengan tu estilo. Sin marcas de agua.</p></div><div class="hero-art"><div class="orb"></div><div class="lyrics-float">♪ &nbsp; y aunque pase el tiempo...</div><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></section>
+<div class="workspace">
+<aside class="panel controls">
+<div class="panel-head"><span class="step">01</span><div><h2>Tu canción</h2><p>Sube el audio que quieres convertir.</p></div></div>
+<label class="upload" for="audioFile"><span class="upload-icon">↑</span><strong>Elige tu canción</strong><small>MP3, WAV, OGG o M4A</small><input id="audioFile" type="file" accept="audio/*"></label>
+<div id="fileName" class="file-name">Aún no has subido ningún audio</div>
+<div class="divider"></div>
+<div class="panel-head"><span class="step">02</span><div><h2>La letra</h2><p>Transcribe o escribe y organiza tus versos.</p></div></div>
+<textarea id="lyrics" placeholder="Escribe aquí la letra...
+
+Cada línea será una entrada en tu video."></textarea>
+<div class="row"><button class="btn secondary" id="autoBtn">✦ Obtener letra con IA</button><button class="btn secondary" id="sampleBtn">Ejemplo</button></div>
+<div class="api-note">La transcripción automática usa Groq (Whisper). Necesitas una API key gratuita; se utiliza desde tu navegador y no se guarda en el proyecto. La voz cantada puede requerir correcciones.</div>
+<div id="keyArea" class="key-area hidden"><label for="apiKey">Groq API key</label><input id="apiKey" type="password" placeholder="gsk_..." autocomplete="off"><small>Consíguela en <a href="https://console.groq.com/keys" target="_blank" rel="noreferrer">console.groq.com/keys</a>. No la compartas.</small></div>
+<div class="divider"></div>
+<div class="panel-head"><span class="step">03</span><div><h2>Tu estilo</h2><p>Personaliza el aspecto del video.</p></div></div>
+<label class="field-label">Fondo</label><div class="backgrounds" id="backgrounds">
+<button class="bg-choice active" data-bg="aurora"><span class="thumb aurora"></span>Aurora</button>
+<button class="bg-choice" data-bg="sunset"><span class="thumb sunset"></span>Atardecer</button>
+<button class="bg-choice" data-bg="ocean"><span class="thumb ocean"></span>Océano</button>
+<button class="bg-choice" data-bg="noir"><span class="thumb noir"></span>Nocturno</button>
+<button class="bg-choice" data-bg="rose"><span class="thumb rose"></span>Rosa</button>
+<button class="bg-choice" data-bg="stars"><span class="thumb stars"></span>Estrellas</button>
+</div>
+<label class="field-label" for="fontSelect">Tipografía</label><select id="fontSelect"><option value="Space Grotesk">Space Grotesk</option><option value="DM Sans">DM Sans</option><option value="Georgia">Georgia</option><option value="Arial">Arial</option></select>
+<label class="field-label" for="textColor">Color de letra</label><input id="textColor" type="color" value="#ffffff">
+<label class="field-label" for="format">Formato de video</label><select id="format"><option value="landscape">Horizontal · 16:9 (YouTube)</option><option value="portrait">Vertical · 9:16 (Reels/TikTok)</option><option value="square">Cuadrado · 1:1</option></select>
+<div class="divider"></div><div class="panel-head"><span class="step">04</span><div><h2>Exportar</h2><p>Previsualiza y crea tu video.</p></div></div>
+<div class="export-info">El video se renderiza en tu navegador. Mantén esta pestaña abierta mientras se exporta.</div>
+<button id="exportBtn" class="btn primary" disabled>Crear video lyric ↗</button><div id="status" class="status"></div>
+</aside>
+<section class="preview-panel">
+<div class="preview-top"><div><span class="live-dot"></span> VISTA PREVIA <span class="muted">· EN VIVO</span></div><span id="duration">00:00</span></div>
+<div class="canvas-wrap"><canvas id="preview" width="1280" height="720"></canvas><div id="emptyPreview" class="empty-preview"><span>♫</span><strong>Tu video empieza aquí</strong><small>Sube una canción y escribe tu letra</small></div></div>
+<div class="player">
+<button id="playBtn" class="play" disabled>▶</button><div class="track"><div class="track-label"><span id="trackTitle">Sin canción</span><span id="time">00:00 / 00:00</span></div><input id="seek" type="range" min="0" max="100" value="0" disabled></div>
+</div>
+<div class="sync-box"><div><strong>Sincroniza tu letra</strong><p>Durante la reproducción, pulsa “Marcar línea” cuando deba aparecer cada verso. Después podrás ajustar los tiempos.</p></div><button class="btn secondary" id="markBtn" disabled>＋ Marcar línea</button></div>
+<div id="timings" class="timings"></div>
+<div class="preview-tip">Consejo: usa líneas cortas para que se lean bien. La exportación incluye la canción completa y la letra sincronizada.</div>
+</section>
+</div>
+<section id="ayuda" class="how"><p class="eyebrow">HECHO PARA MÚSICOS INDEPENDIENTES</p><h2>De tu canción a tu lyric video.</h2><div class="how-grid"><div><b>01</b><h3>Sube tu audio</h3><p>Elige el archivo de tu canción desde tu dispositivo.</p></div><div><b>02</b><h3>Prepara la letra</h3><p>Escribe la letra o prueba la transcripción automática con IA.</p></div><div><b>03</b><h3>Dale tu estilo</h3><p>Elige fondos, tipografía y formato para tu video.</p></div><div><b>04</b><h3>Exporta</h3><p>Descarga el video terminado y compártelo con el mundo.</p></div></div></section>
+<footer>LYRIX <span>·</span> Hecho para que la música se vea.</footer>
+</main><script src="app.js"></script></body></html>
