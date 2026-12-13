@@ -36,15 +36,54 @@ function draw(t=audio.currentTime||0){
    else if(mode==='title'){ctx.fillStyle=$('textColor').value;ctx.font=`700 ${h*.045}px "${$('fontSelect').value}"`;ctx.fillText(title||'Instrumental',w/2,h*.47,w*.84);ctx.fillStyle=accent;ctx.font=`500 ${h*.027}px "DM Sans"`;ctx.fillText(artist,w/2,h*.54,w*.8)}
    else if(mode==='message'){ctx.fillStyle=$('textColor').value;ctx.font=`600 ${fs}px "${$('fontSelect').value}"`;ctx.fillText($('silenceMessage').value||'♪',w/2,h*.5,w*.8)}
  }else if(scene&&text){
-   const anim=$('textAnimation').value;let p=Math.min(1,elapsed/(anim==='type'?.85:.55)),alpha=anim==='fade'?p:anim==='blur'?p:1,scale=anim==='pop'?.86+.14*p:1,offset=anim==='rise'?(1-p)*h*.055:0,side=anim==='slide'?(1-p)*w*.12:0;
-   ctx.save();ctx.translate(w/2+side,template==='lower'?h*.77:h*.52+offset);ctx.scale(scale,scale);ctx.globalAlpha=alpha;
-   if(anim==='blur'){ctx.filter=`blur(${(1-p)*12}px)`}
-   ctx.fillStyle=$('textColor').value;ctx.font=`700 ${fs}px "${$('fontSelect').value}"`;
-   let rows=wrap(text,w*.78,ctx),lineH=fs*1.28,start=-(rows.length-1)*lineH/2;
-   if(template==='split'){let left=w*.16,right=w*.64;if(coverImage){ctx.globalAlpha=1;ctx.save();ctx.shadowBlur=25;coverDraw(coverImage,w*.08,h*.28,w*.34,w*.34);ctx.restore()}ctx.textAlign='left';ctx.translate(w*.22,0);rows=wrap(text,w*.58,ctx);start=-(rows.length-1)*lineH/2;rows.forEach((r,i)=>{let out=anim==='type'?r.slice(0,Math.floor(r.length*p)):r;ctx.fillText(out,0,start+i*lineH,w*.6)})}
-   else if(template==='cover'){if(coverImage){ctx.globalAlpha=1;drawCoverCenter(w,h,Math.min(w,h)*.26)}ctx.fillStyle=$('textColor').value;ctx.font=`700 ${fs*.72}px "${$('fontSelect').value}"`;ctx.fillText(text,w/2,h*.77,w*.8)}
-   else if(template==='poster'){ctx.textAlign='center';ctx.fillStyle=accent;ctx.font=`600 ${fs*.3}px "DM Sans"`;ctx.fillText((artist||'LYRIX').toUpperCase(),0,-h*.16,w*.7);ctx.fillStyle=$('textColor').value;ctx.font=`700 ${fs*1.12}px "${$('fontSelect').value}"`;rows.forEach((r,i)=>ctx.fillText(r,0,start+i*lineH,w*.82))}
-   else {if(template==='karaoke'){ctx.fillStyle='#ffffff35';ctx.fillRect(-w*.4,start-lineH*.48,w*.8,lineH*rows.length+lineH*.2)}ctx.textAlign='center';rows.forEach((r,i)=>{let out=anim==='type'?r.slice(0,Math.floor(r.length*p)):r;if(template==='karaoke'){ctx.fillStyle=accent;ctx.shadowColor=accent;ctx.shadowBlur=12}else ctx.fillStyle=$('textColor').value;ctx.fillText(out,0,start+i*lineH,w*.82)})}
+   // Todas las plantillas se dibujan con coordenadas del lienzo, no mezclando
+   // coordenadas globales con un canvas ya trasladado (causaba el salto a una esquina).
+   const anim=$('textAnimation').value;
+   const p=Math.min(1,elapsed/(anim==='type'?.85:.55));
+   const alpha=anim==='fade'||anim==='blur'?p:1;
+   const scale=anim==='pop'?.86+.14*p:1;
+   const offset=anim==='rise'?(1-p)*h*.055:0;
+   const side=anim==='slide'?(1-p)*w*.12:0;
+   const font=$('fontSelect').value, color=$('textColor').value;
+   const lineH=fs*1.28;
+   const drawRows=(value,x,y,maxWidth,align='center',size=fs,fill=color)=>{
+     ctx.save();ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=fill;ctx.font=`700 ${size}px "${font}"`;
+     let rows=wrap(value,maxWidth,ctx);let startY=y-(rows.length-1)*lineH/2;
+     rows.forEach((r,i)=>{let out=anim==='type'?r.slice(0,Math.floor(r.length*p)):r;ctx.fillText(out,x,startY+i*lineH,maxWidth)});
+     ctx.restore();
+   };
+   const coverAt=(x,y,size)=>{if(!coverImage)return;ctx.save();ctx.shadowColor='#000';ctx.shadowBlur=size*.12;roundedRect(ctx,x,y,size,size,Math.max(8,size*.025));ctx.clip();coverDraw(coverImage,x,y,size,size);ctx.restore();ctx.save();ctx.strokeStyle='#ffffff88';ctx.lineWidth=Math.max(2,size*.004);roundedRect(ctx,x,y,size,size,Math.max(8,size*.025));ctx.stroke();ctx.restore()};
+   ctx.save();ctx.globalAlpha=alpha;ctx.filter=anim==='blur'?`blur(${(1-p)*12}px)`:'none';
+   ctx.translate(side,offset);ctx.translate(w/2,h/2);ctx.scale(scale,scale);ctx.translate(-w/2,-h/2);
+   if(template==='split'||template==='left'||template==='right'){
+     const size=Math.min(h*.36,w*.30),cy=h*.5;
+     if(template==='right'){coverAt(w-size-w*.09,cy-size/2,size);drawRows(text,w*.09,cy,w*.66,'left',fs)}
+     else if(template==='left'){coverAt(w*.09,cy-size/2,size);drawRows(text,w*.91,cy,w*.66,'right',fs)}
+     else{coverAt(w*.08,cy-size/2,size);drawRows(text,w*.53,cy,w*.38,'center',fs)}
+   }else if(template==='cover'){
+     let size=Math.min(w*.30,h*.42);coverAt((w-size)/2,h*.20,size);drawRows(text,w/2,h*.77,w*.82,'center',fs*.78);
+   }else if(template==='poster'){
+     ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=accent;ctx.font=`600 ${fs*.3}px "DM Sans"`;ctx.fillText((artist||'LYRIX').toUpperCase(),w/2,h*.28,w*.7);drawRows(text,w/2,h*.53,w*.82, 'center',fs*1.12);
+   }else if(template==='karaoke'){
+     let rows=wrap(text,w*.78,ctx),boxH=rows.length*lineH+lineH*.3;ctx.fillStyle='#ffffff35';roundedRect(ctx,w*.1,h*.5-boxH/2,w*.8,boxH,18);ctx.fill();drawRows(text,w/2,h*.5,w*.76,'center',fs,accent);
+   }else if(template==='lower'){
+     drawRows(text,w/2,h*.78,w*.82,'center',fs);
+   }else if(template==='minimal'){
+     ctx.fillStyle=accent;ctx.fillRect(w*.43,h*.42,w*.14,Math.max(3,h*.004));drawRows(text,w/2,h*.51,w*.72,'center',fs*.88);
+   }else if(template==='vertical'){
+     drawRows(text,w/2,h*.5,w*.52,'center',fs*.9);
+   }else if(template==='framed'){
+     ctx.strokeStyle=accent;ctx.lineWidth=Math.max(3,w*.002);ctx.strokeRect(w*.08,h*.16,w*.84,h*.68);ctx.strokeRect(w*.105,h*.185,w*.79,h*.63);drawRows(text,w/2,h*.5,w*.7,'center',fs);
+   }else if(template==='stacked'){
+     if(coverImage)coverAt(w*.42,h*.18,Math.min(w*.16,h*.22));drawRows(text,w/2,h*.67,w*.82,'center',fs*.9);
+   }else if(template==='circle'){
+     if(coverImage){let size=Math.min(w*.23,h*.32),x=(w-size)/2,y=h*.18;ctx.save();ctx.beginPath();ctx.arc(w/2,y+size/2,size/2,0,Math.PI*2);ctx.clip();coverDraw(coverImage,x,y,size,size);ctx.restore();ctx.beginPath();ctx.arc(w/2,y+size/2,size/2,0,Math.PI*2);ctx.strokeStyle='#ffffffaa';ctx.lineWidth=4;ctx.stroke()}
+     drawRows(text,w/2,h*.68,w*.78,'center',fs);
+   }else if(template==='topline'){
+     ctx.fillStyle=accent;ctx.textAlign='center';ctx.font=`600 ${fs*.27}px "DM Sans"`;ctx.fillText((artist||'LYRIX').toUpperCase(),w/2,h*.34,w*.8);drawRows(text,w/2,h*.53,w*.8,'center',fs);
+   }else{
+     drawRows(text,w/2,h*.52,w*.82,'center',fs);
+   }
    ctx.restore();
  }
  ctx.restore();
