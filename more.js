@@ -1,6 +1,6 @@
 /* Más plantillas, fondos sin cortes y transiciones */
 document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Monoton&family=Cormorant+Garamond:ital,wght@1,700&family=Shadows+Into+Light&display=swap">');
-const level=t=>{if(analyser&&!audio.paused){analyser.getByteFrequencyData(freq);return freq.slice(0,8).reduce((a,b)=>a+b)/2040}return Math.pow(Math.abs(Math.sin(t*Math.PI*2)),6)*.6};
+const level=t=>{if(analyser&&(!audio.paused||recording)){analyser.getByteFrequencyData(freq);return freq.slice(0,8).reduce((a,b)=>a+b)/2040}return Math.pow(Math.abs(Math.sin(t*Math.PI*2)),6)*.6};
 const R=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)};
 const dot=(x,y,r,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()};
 const mod=(a,n)=>(a%n+n)%n;
