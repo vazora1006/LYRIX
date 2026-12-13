@@ -1,77 +1,84 @@
 <!doctype html>
-<html lang="es">
-<head>
+<html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LYRIX — Crea tu video lyric</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<title>LYRIX — Estudio de videos lyric</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header class="top"><a class="brand" href="#"><span class="logo">L</span> LYRIX</a><span class="tag">TU MÚSICA. TU VIDEO. GRATIS.</span><a class="help" href="#ayuda">¿Cómo funciona?</a></header>
+</head><body>
+<header class="top"><a class="brand" href="#"><span class="logo">L</span> LYRIX</a><span class="tag">TU MÚSICA. TU VIDEO. GRATIS.</span><span class="top-note">ESTUDIO CREATIVO</span></header>
 <main>
-<section class="hero"><div><p class="eyebrow">ESTUDIO DE VIDEO LYRIC</p><h1>Convierte tu canción<br><em>en algo que se vea.</em></h1><p class="sub">Crea videos lyric con tu música, tus palabras y fondos que tengan tu estilo. Sin marcas de agua.</p></div><div class="hero-art"><div class="orb"></div><div class="lyrics-float">♪ &nbsp; y aunque pase el tiempo...</div><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></section>
+<section class="hero"><div><p class="eyebrow">LYRIC VIDEO STUDIO</p><h1>Tu canción merece<br><em>su propio universo.</em></h1><p class="sub">Diseña escenas, sincroniza versos, mezcla fondos y dale movimiento a tu música.</p></div><div class="hero-art"><div class="orb"></div><div class="lyrics-float">♪ &nbsp; tu historia, en cada verso</div><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></section>
+
 <div class="workspace">
 <aside class="panel controls">
-<div class="panel-head"><span class="step">01</span><div><h2>Tu canción</h2><p>Sube el audio que quieres convertir.</p></div></div>
-<label class="upload" for="audioFile"><span class="upload-icon">↑</span><strong>Elige tu canción</strong><small>MP3, WAV, OGG o M4A</small><input id="audioFile" type="file" accept="audio/*"></label>
-<div id="fileName" class="file-name">Aún no has subido ningún audio</div>
-<div class="divider"></div>
-<div class="panel-head"><span class="step">02</span><div><h2>La letra</h2><p>Transcribe o escribe y organiza tus versos.</p></div></div>
-<textarea id="lyrics" placeholder="Escribe aquí la letra...
+<section class="section"><div class="panel-head"><span class="step">01</span><div><h2>Proyecto y canción</h2><p>Tu audio y los datos que aparecerán en pantalla.</p></div></div>
+<label class="upload" for="audioFile"><span class="upload-icon">↑</span><strong>Sube tu canción</strong><small>MP3, WAV, OGG, M4A</small><input id="audioFile" type="file" accept="audio/*"></label><div id="fileName" class="file-name">Ningún audio seleccionado</div>
+<div class="two"><input id="songTitle" class="text-input" placeholder="Nombre de la canción"><input id="artistName" class="text-input" placeholder="Artista"></div>
+<input id="creditLine" class="text-input" placeholder="Autor, productor, redes o dedicatoria">
+<label class="checkline"><input type="checkbox" id="showCredits" checked> Mostrar créditos en el video</label>
+<label class="field-label" for="coverFile">Portada del sencillo</label><input id="coverFile" type="file" accept="image/*"><div id="coverName" class="file-name">Sin portada</div>
+<label class="checkline"><input type="checkbox" id="showCover" checked> Mostrar portada cuando corresponda</label>
+</section>
 
-Cada línea será una entrada en tu video."></textarea>
-<div class="row"><button class="btn secondary" id="autoBtn">✦ Obtener letra con IA</button><button class="btn secondary" id="sampleBtn">Ejemplo</button></div>
-<div class="silence-tools">
-<strong>Tramos sin letra</strong><p>Úsalo en intros, solos o partes instrumentales. La letra se ocultará durante ese tramo.</p>
-<div class="row"><button class="btn secondary" id="silenceStart">♪ Iniciar instrumental</button><button class="btn secondary" id="silenceEnd" disabled>■ Terminar tramo</button></div><div id="silenceList" class="silence-list"></div>
+<section class="section"><div class="panel-head"><span class="step">02</span><div><h2>Letra y escenas</h2><p>Una línea por verso. Luego ajusta cada escena.</p></div></div>
+<textarea id="lyrics" placeholder="Pega o escribe tu letra aquí...
+
+Cada línea crea una escena editable."></textarea>
+<div class="row"><button class="btn secondary" id="autoBtn">✦ Transcribir con IA</button><button class="btn secondary" id="sampleBtn">Ejemplo</button></div>
+<div class="key-area hidden" id="keyArea"><label for="apiKey">Groq API key</label><input id="apiKey" type="password" placeholder="gsk_..." autocomplete="off"><small>La clave se usa desde tu navegador, no se guarda. <a href="https://console.groq.com/keys" target="_blank" rel="noreferrer">Obtener clave</a>.</small></div>
+<div class="silence-tools"><div class="inline-head"><div><strong>Espacio sin letra</strong><small>Intro, solo, instrumental o pausa.</small></div><div class="compact-actions"><button class="btn tiny secondary" id="silenceStart">＋ Iniciar</button><button class="btn tiny secondary" id="silenceEnd" disabled>Terminar</button></div></div>
+<div class="silence-list" id="silenceList"></div>
+<div class="silence-options"><label class="field-label" for="silenceStyle">¿Qué aparece en ese espacio?</label><select id="silenceStyle"><option value="cover">Portada al centro + artista y canción</option><option value="title">Título y artista, sin portada</option><option value="message">Un mensaje personalizado</option><option value="clean">Solo el fondo, sin texto</option></select><input id="silenceMessage" class="text-input hidden" placeholder="Escribe tu mensaje para el instrumental"></div>
 </div>
-<div class="api-note">La transcripción automática usa Groq (Whisper). Necesitas una API key gratuita; se utiliza desde tu navegador y no se guarda en el proyecto. La voz cantada puede requerir correcciones.</div>
-<div id="keyArea" class="key-area hidden"><label for="apiKey">Groq API key</label><input id="apiKey" type="password" placeholder="gsk_..." autocomplete="off"><small>Consíguela en <a href="https://console.groq.com/keys" target="_blank" rel="noreferrer">console.groq.com/keys</a>. No la compartas.</small></div>
-<div class="divider"></div>
-<div class="panel-head"><span class="step">03</span><div><h2>Tu estilo</h2><p>Personaliza el aspecto del video.</p></div></div>
-<label class="field-label">Fondo</label><div class="backgrounds" id="backgrounds">
-<button class="bg-choice active" data-bg="aurora"><span class="thumb aurora"></span>Aurora</button>
-<button class="bg-choice" data-bg="sunset"><span class="thumb sunset"></span>Atardecer</button>
-<button class="bg-choice" data-bg="ocean"><span class="thumb ocean"></span>Océano</button>
-<button class="bg-choice" data-bg="noir"><span class="thumb noir"></span>Nocturno</button>
-<button class="bg-choice" data-bg="rose"><span class="thumb rose"></span>Rosa</button>
-<button class="bg-choice" data-bg="stars"><span class="thumb stars"></span>Estrellas</button>
-<button class="bg-choice" data-bg="nebula"><span class="thumb nebula"></span>Nebulosa</button>
-<button class="bg-choice" data-bg="ember"><span class="thumb ember"></span>Brasas</button>
-<button class="bg-choice" data-bg="forest"><span class="thumb forest"></span>Bosque</button>
-<button class="bg-choice" data-bg="mono"><span class="thumb mono"></span>Minimal</button>
+</section>
+
+<section class="section"><div class="panel-head"><span class="step">03</span><div><h2>Plantillas y composición</h2><p>Cambia la distribución completa del video.</p></div></div>
+<div class="templates" id="templates">
+<button class="template active" data-template="center"><span class="template-art tpl-center"><i>LYRICS</i></span><b>Clásica</b><small>Texto centrado</small></button>
+<button class="template" data-template="split"><span class="template-art tpl-split"><i></i><em>TEXT</em></span><b>Portada + letra</b><small>Portada izquierda</small></button>
+<button class="template" data-template="cover"><span class="template-art tpl-cover"><i></i></span><b>Portada hero</b><small>Portada protagonista</small></button>
+<button class="template" data-template="lower"><span class="template-art tpl-lower"><i>LYRICS</i></span><b>Cinemática</b><small>Texto inferior</small></button>
+<button class="template" data-template="karaoke"><span class="template-art tpl-karaoke"><i>LYRICS</i></span><b>Karaoke</b><small>Resaltado visual</small></button>
+<button class="template" data-template="poster"><span class="template-art tpl-poster"><i>ALBUM</i></span><b>Poster</b><small>Editorial</small></button>
 </div>
-<label class="field-label" for="backgroundFile">O sube tu propio fondo</label><input id="backgroundFile" type="file" accept="image/*">
-<label class="field-label" for="coverFile">Portada del sencillo (opcional)</label><input id="coverFile" type="file" accept="image/*">
-<label class="checkline"><input type="checkbox" id="showCover"> Mostrar portada en el video</label>
-<div class="divider"></div><div class="panel-head"><span class="step">04</span><div><h2>Créditos del artista</h2><p>Personaliza la firma de tu video.</p></div></div>
-<input id="songTitle" class="text-input" placeholder="Nombre de la canción">
-<input id="artistName" class="text-input" placeholder="Artista / autor">
-<input id="creditLine" class="text-input" placeholder="Ej. Escrita y producida por...">
-<label class="checkline"><input type="checkbox" id="showCredits" checked> Mostrar créditos</label>
-<div class="divider"></div><div class="panel-head"><span class="step">05</span><div><h2>Animaciones</h2><p>Movimiento para fondos y letras.</p></div></div>
-<label class="field-label" for="textAnimation">Animación de letra</label><select id="textAnimation"><option value="fade">Fundido suave</option><option value="rise">Subir y aparecer</option><option value="pop">Zoom cinematográfico</option><option value="type">Máquina de escribir</option><option value="none">Sin animación</option></select>
-<label class="field-label" for="bgAnimation">Movimiento del fondo</label><select id="bgAnimation"><option value="drift">Deriva lenta</option><option value="particles">Partículas</option><option value="pulse">Pulso de luz</option><option value="none">Estático</option></select>
-<label class="field-label" for="fontSelect">Tipografía</label><select id="fontSelect"><option value="Space Grotesk">Space Grotesk</option><option value="DM Sans">DM Sans</option><option value="Georgia">Georgia</option><option value="Arial">Arial</option></select>
-<label class="field-label" for="textColor">Color de letra</label><input id="textColor" type="color" value="#ffffff">
-<label class="field-label" for="format">Formato de video</label><select id="format"><option value="landscape">Horizontal · 16:9 (YouTube)</option><option value="portrait">Vertical · 9:16 (Reels/TikTok)</option><option value="square">Cuadrado · 1:1</option><option value="custom">Resolución personalizada</option></select>
-<div id="customResolution" class="resolution hidden"><input id="customW" type="number" min="320" max="3840" value="1920" aria-label="Ancho"><span>×</span><input id="customH" type="number" min="320" max="3840" value="1080" aria-label="Alto"><button id="applyResolution" class="btn secondary">Aplicar</button></div>
-<label class="field-label" for="quality">Calidad de exportación</label><select id="quality"><option value="4000000">Rápida · 4 Mbps</option><option value="7000000" selected>Alta · 7 Mbps</option><option value="12000000">Muy alta · 12 Mbps</option></select>
-<div class="divider"></div><div class="panel-head"><span class="step">06</span><div><h2>Exportar</h2><p>Previsualiza y crea tu video.</p></div></div>
-<div class="export-info">El video se renderiza en tu navegador. Mantén esta pestaña abierta mientras se exporta.</div>
-<button id="exportBtn" class="btn primary" disabled>Crear video lyric ↗</button><div id="status" class="status"></div>
+<label class="field-label" for="textAnimation">Animación de letra</label><select id="textAnimation"><option value="fade">Fundido</option><option value="rise">Subir desde abajo</option><option value="pop">Zoom suave</option><option value="type">Máquina de escribir</option><option value="slide">Deslizar lateral</option><option value="blur">Enfoque</option><option value="none">Sin animación</option></select>
+<label class="field-label" for="bgAnimation">Movimiento del fondo</label><select id="bgAnimation"><option value="diagonal">Recorrido diagonal esquina a esquina</option><option value="drift">Deriva cinematográfica</option><option value="zoom">Zoom lento</option><option value="orbit">Movimiento orbital</option><option value="particles">Partículas flotantes</option><option value="pulse">Pulso de luz</option><option value="none">Estático</option></select>
+<label class="field-label" for="fontSelect">Tipografía</label><select id="fontSelect"><option value="Space Grotesk">Space Grotesk</option><option value="DM Sans">DM Sans</option><option value="Georgia">Georgia</option><option value="Arial">Arial</option><option value="Impact">Impact</option><option value="serif">Serif elegante</option></select>
+<div class="color-grid"><label>Color de letra<input id="textColor" type="color" value="#ffffff"></label><label>Color de acento<input id="accentColor" type="color" value="#c4a7ff"></label><label>Filtro del fondo<input id="overlayColor" type="color" value="#09091c"></label></div>
+<label class="field-label" for="overlayAmount">Intensidad del filtro <output id="overlayValue">25%</output></label><input id="overlayAmount" type="range" min="0" max="80" value="25">
+<label class="field-label" for="textSize">Tamaño de letra <output id="textSizeValue">100%</output></label><input id="textSize" type="range" min="60" max="150" value="100">
+</section>
+
+<section class="section"><div class="panel-head"><span class="step">04</span><div><h2>Fondos y capas</h2><p>Combina todas las imágenes y videos que quieras.</p></div></div>
+<div class="backgrounds" id="backgrounds">
+<button class="bg-choice active" data-bg="aurora"><span class="thumb aurora"></span>Aurora</button><button class="bg-choice" data-bg="sunset"><span class="thumb sunset"></span>Atardecer</button><button class="bg-choice" data-bg="ocean"><span class="thumb ocean"></span>Océano</button><button class="bg-choice" data-bg="noir"><span class="thumb noir"></span>Nocturno</button><button class="bg-choice" data-bg="rose"><span class="thumb rose"></span>Rosa</button><button class="bg-choice" data-bg="stars"><span class="thumb stars"></span>Estrellas</button><button class="bg-choice" data-bg="nebula"><span class="thumb nebula"></span>Nebulosa</button><button class="bg-choice" data-bg="ember"><span class="thumb ember"></span>Brasas</button><button class="bg-choice" data-bg="forest"><span class="thumb forest"></span>Bosque</button><button class="bg-choice" data-bg="mono"><span class="thumb mono"></span>Minimal</button><button class="bg-choice" data-bg="grid"><span class="thumb gridbg"></span>Neón</button><button class="bg-choice" data-bg="waves"><span class="thumb wavesbg"></span>Ondas</button>
+</div>
+<label class="field-label" for="mediaFiles">Añadir fondos propios (fotos o videos)</label><input id="mediaFiles" type="file" accept="image/*,video/*" multiple>
+<div class="media-list" id="mediaList"><small>Aún no hay fondos personalizados.</small></div>
+<div class="two"><label class="mini-field">Cambiar fondo cada (seg.)<input id="bgInterval" type="number" min="2" max="120" value="8"></label><label class="mini-field">Transición<select id="bgTransition"><option value="cross">Fundido</option><option value="cut">Corte</option><option value="wipe">Barrido</option></select></label></div>
+</section>
+
+<section class="section"><div class="panel-head"><span class="step">05</span><div><h2>Resolución y exportación</h2><p>Define el tamaño real del archivo final.</p></div></div>
+<select id="format"><option value="landscape">1920 × 1080 · YouTube</option><option value="portrait">1080 × 1920 · Reels / TikTok</option><option value="square">1080 × 1080 · Cuadrado</option><option value="custom">Personalizada</option></select>
+<div id="customResolution" class="resolution hidden"><input id="customW" type="number" min="320" max="3840" value="1920"><span>×</span><input id="customH" type="number" min="320" max="3840" value="1080"><button id="applyResolution" class="btn tiny secondary">Aplicar</button></div>
+<label class="field-label" for="quality">Calidad</label><select id="quality"><option value="3500000">Rápida · 3.5 Mbps</option><option value="6000000" selected>Alta · 6 Mbps</option><option value="10000000">Muy alta · 10 Mbps</option></select>
+<button id="exportBtn" class="btn primary" disabled>Crear video lyric ↗</button><div class="export-info">Exporta a WebM desde el navegador. El tiempo de renderizado depende de la duración, resolución y potencia del equipo.</div><div id="status" class="status"></div>
+</section>
 </aside>
-<section class="preview-panel">
-<div class="preview-top"><div><span class="live-dot"></span> VISTA PREVIA <span class="muted">· EN VIVO</span></div><span id="duration">00:00</span></div>
-<div class="canvas-wrap"><canvas id="preview" width="1280" height="720"></canvas><div id="emptyPreview" class="empty-preview"><span>♫</span><strong>Tu video empieza aquí</strong><small>Sube una canción y escribe tu letra</small></div></div>
-<div class="player">
-<button id="playBtn" class="play" disabled>▶</button><div class="track"><div class="track-label"><span id="trackTitle">Sin canción</span><span id="time">00:00 / 00:00</span></div><input id="seek" type="range" min="0" max="100" value="0" disabled></div>
+
+<section class="editor">
+<div class="preview-panel panel"><div class="preview-top"><div><span class="live-dot"></span> MONITOR DE VIDEO <span class="muted">· VISTA PREVIA</span></div><span id="duration">00:00</span></div>
+<div class="canvas-wrap"><canvas id="preview" width="1920" height="1080"></canvas><div id="emptyPreview" class="empty-preview"><span>♫</span><strong>Tu video empieza aquí</strong><small>Sube una canción y escribe tu letra</small></div></div>
+<div class="player"><button id="playBtn" class="play" disabled>▶</button><div class="track"><div class="track-label"><span id="trackTitle">Sin canción</span><span id="time">00:00 / 00:00</span></div><input id="seek" type="range" min="0" max="100" value="0" disabled></div><button id="markBtn" class="btn secondary" disabled>＋ Marcar verso</button></div>
 </div>
-<div class="sync-box"><div><strong>Sincroniza tu letra</strong><p>Durante la reproducción, pulsa “Marcar línea” cuando deba aparecer cada verso. Después podrás ajustar los tiempos.</p></div><button class="btn secondary" id="markBtn" disabled>＋ Marcar línea</button></div>
-<div id="timings" class="timings"></div>
-<div class="preview-tip">Consejo: usa líneas cortas para que se lean bien. La exportación incluye la canción completa y la letra sincronizada.</div>
+<div class="timeline panel"><div class="timeline-head"><div><p class="eyebrow">POSTPRODUCCIÓN</p><h2>Editor de escenas</h2><small>Revisa los tiempos, corrige textos y ordena tu video.</small></div><div class="timeline-actions"><button id="addScene" class="btn secondary">＋ Escena</button><button id="addBlank" class="btn secondary">＋ Sin letra</button></div></div>
+<div class="timeline-ruler" id="timelineRuler"><span>00:00</span><span>00:15</span><span>00:30</span><span>00:45</span><span>01:00</span></div>
+<div id="sceneEditor" class="scene-editor"><div class="empty-scenes">Tus escenas aparecerán aquí cuando escribas la letra.</div></div>
+<div class="editor-foot"><span>✦ Cada escena se puede corregir individualmente.</span><span id="sceneCount">0 escenas</span></div></div>
+<div class="hint"><b>Tip de edición:</b> arrastra el cabezal de reproducción para revisar cada parte. Selecciona una escena para editar su texto y duración.</div>
 </section>
 </div>
-<section id="ayuda" class="how"><p class="eyebrow">HECHO PARA MÚSICOS INDEPENDIENTES</p><h2>De tu canción a tu lyric video.</h2><div class="how-grid"><div><b>01</b><h3>Sube tu audio</h3><p>Elige el archivo de tu canción desde tu dispositivo.</p></div><div><b>02</b><h3>Prepara la letra</h3><p>Escribe la letra o prueba la transcripción automática con IA.</p></div><div><b>03</b><h3>Dale tu estilo</h3><p>Elige fondos, tipografía y formato para tu video.</p></div><div><b>04</b><h3>Exporta</h3><p>Descarga el video terminado y compártelo con el mundo.</p></div></div></section>
+<section class="how"><p class="eyebrow">CREADO PARA MÚSICOS INDEPENDIENTES</p><h2>De una canción a un universo visual.</h2><div class="how-grid"><div><b>01</b><h3>Importa</h3><p>Tu canción, portada y fondos propios.</p></div><div><b>02</b><h3>Compón</h3><p>Organiza versos y espacios instrumentales.</p></div><div><b>03</b><h3>Diseña</h3><p>Plantillas, animaciones, capas y colores.</p></div><div><b>04</b><h3>Exporta</h3><p>Tu video listo para compartir.</p></div></div></section>
 <footer>LYRIX <span>·</span> Hecho para que la música se vea.</footer>
 </main><script src="app.js"></script></body></html>
