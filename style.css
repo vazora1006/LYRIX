@@ -35,3 +35,30 @@
 #tlInfo{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:12px;color:var(--muted)}
 #tlInfo input{display:block;margin-top:4px;width:90px;background:#0e101b;color:#fff;border:1px solid var(--line);border-radius:6px;padding:7px}
 #tlInfo .wide input{width:260px}
+
+/* Interfaz limpia */
+.hero,.how,.section .panel-head>span{display:none}
+.workspace{padding-top:16px}
+.controls{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;border-radius:18px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;position:sticky;top:0;z-index:5;padding:8px;background:var(--panel);border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;border-radius:12px;color:var(--muted);padding:8px 0;font:600 11px "DM Sans";cursor:pointer}
+.tabs i{display:block;font:normal 19px/1.5 sans-serif}
+.tabs .on{background:#2a2450;color:#fff}
+.section[hidden]{display:none}
+.section{border:0}
+.templates{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.template{border-radius:12px}
+.template b{font-size:12px}.template small{font-size:11px}
+.template-art{height:72px;border-radius:8px}
+select,input[type=text],textarea{border-radius:10px!important;min-height:42px}
+input[type=range]{accent-color:var(--purple)}
+button{transition:transform .15s,filter .15s,background .15s}
+button:not(:disabled):hover{filter:brightness(1.2);transform:translateY(-1px)}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.btn,.chips button,.tl button{border-radius:999px;font-weight:600}
+.chips{flex-wrap:wrap}
+.tl-bar{gap:6px}.tl-bar button{font-size:12px}
+.fold{margin-top:14px}.fold summary{cursor:pointer;color:var(--muted);padding:10px}
+@media(max-width:800px){.controls{position:static;max-height:none}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}

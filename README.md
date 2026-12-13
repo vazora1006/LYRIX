@@ -4,7 +4,7 @@ Aplicación web estática para GitHub Pages. No requiere servidor ni instalació
 
 ## Publicar en GitHub Pages
 1. Descomprime `LYRIX.zip`.
-2. Sube `index.html`, `style.css`, `app.js`, `studio.js`, `more.js`, `editor.js`, `inter.js` y `README.md` a la raíz del repositorio.
+2. Sube `index.html`, `style.css`, `app.js`, `studio.js`, `more.js`, `editor.js`, `inter.js`, `polish.js`, `ui.js` y `README.md` a la raíz del repositorio.
 3. En GitHub abre **Settings → Pages**.
 4. En **Build and deployment**, elige **Deploy from a branch**, `main` y `/ (root)`.
 5. Guarda y espera a que Pages publique los cambios.

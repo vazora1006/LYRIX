@@ -45,13 +45,15 @@ if(k==='dreamy')for(let i=0;i<60;i++){const r=u*(.003+rnd(i)*.018);ctx.fillStyle
 ctx.shadowBlur=0;
 const X=(window.EXTRA||{})[k]||{};window.AGE=age;window.SEED=sc?Math.floor(sc.start*10):1;if(X.h)box={x:W*.1,y:H*(.5-X.h/2),w:W*.8,h:H*X.h};if(X.bg)X.bg(t,W,H,u,ac);
 if(k==='spectrum'){if(analyser)analyser.getByteFrequencyData(freq);const n=48,bw=W*.8/n;for(let i=0;i<n;i++){const v=analyser&&!audio.paused?freq[i]/255:.08+.1*Math.abs(Math.sin(t*3+i*.6));ctx.fillStyle=ac;ctx.fillRect(W*.1+i*bw,H*.87-v*H*.17,bw*.6,v*H*.17)}}
+if(silent){const s=silences.find(s=>t>=s.start&&t<s.end),a=ease((t-s.start)/1),m=$('silIn')?.value;ctx.globalAlpha=Math.min(a,ease((s.end-t)/.7));ctx.translate(W/2,H/2+(m==='rise'?(1-a)*H*.12:0));if(m==='zoom')ctx.scale(.8+.2*a,.8+.2*a);ctx.translate(-W/2,-H/2);if(m==='blur')ctx.filter=`blur(${(1-a)*18}px)`}
+else if(sc&&t<sc.end)ctx.globalAlpha=clamp((sc.end-t)/.25);
 if(silent&&$('silenceStyle').value!=='message'){const m=$('silenceStyle').value;if(m==='cover'&&coverImage)cover((W-u*.4)/2,H*.2,u*.4);if(m!=='clean'){ctx.fillStyle=col;words(title||'Instrumental',{x:W*.1,y:H*(m==='cover'?.66:.4),w:W*.8,h:H*.12},fs,font,'center',(s,x,y)=>ctx.fillText(s,x,y));ctx.fillStyle=ac;ctx.font=`600 ${u*.03}px "DM Sans"`;ctx.textAlign='center';ctx.fillText(artist,W/2,H*(m==='cover'?.83:.58))}}
 else if(text){
  if(k==='karaoke'){ctx.fillStyle='#0008';roundedRect(ctx,W*.05,box.y+box.h*.15,W*.9,box.h*.7,u*.03);ctx.fill()}
  if(k==='typewriter'){ctx.strokeStyle='#8c3b2a33';for(let y=H*.15;y<H*.9;y+=u*.07){ctx.beginPath();ctx.moveTo(W*.07,y);ctx.lineTo(W*.93,y);ctx.stroke()}}
  if(k==='cinematic')box={x:W*.12,y:H*.58,w:W*.76,h:H*.24};
  const n=text.split(/\s+/).length,anim=$('textAnimation').value;let typed=Math.floor(age*18);
- if(!['kinetic','typewriter','karaoke'].includes(k)){ctx.globalAlpha=anim==='none'?1:p;ctx.translate(0,anim==='rise'?(1-p)*u*.05:0);if(anim==='slide')ctx.translate((1-p)*W*.08,0);if(anim==='blur')ctx.filter=`blur(${(1-p)*12}px)`}
+ if(!['kinetic','typewriter','karaoke'].includes(k)){ctx.globalAlpha*=anim==='none'?1:p;ctx.translate(0,anim==='rise'?(1-p)*u*.05:0);if(anim==='slide')ctx.translate((1-p)*W*.08,0);if(anim==='blur')ctx.filter=`blur(${(1-p)*12}px)`}
  words(text,box,fs*(k==='kinetic'||k==='editorial'?1.35:k==='scrapbook'?1.25:1),font,align,(s,x,y,ww,i,size)=>{
   ctx.fillStyle=col;const put=(dx=0,dy=0,v=s)=>ctx.fillText(v,x+dx,y+dy);
   if(X.word)X.word({s,x,y,ww,i,size,t,age,ac,col,put})

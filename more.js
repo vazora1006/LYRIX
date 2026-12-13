@@ -15,7 +15,7 @@ if(name==='rays'){ctx.translate(W/2,H/2);ctx.rotate(t*.15);ctx.globalAlpha=.07+l
 ctx.restore()}
 // Movimientos continuos (ida y vuelta, nunca regresan de golpe)
 function motion(a,t,W,H){const s=Math.sin(t*.25),c=Math.cos(t*.25);let dx=0,dy=0,z=1.3,r=0;
-if(a==='diagonal'){dx=s*W*.13;dy=s*H*.13}else if(a==='diagonal2'){dx=s*W*.13;dy=-s*H*.13}else if(a==='horizontal')dx=s*W*.14;else if(a==='vertical')dy=s*H*.14;
+if(a==='zigzag'){const P=[[1,1],[-1,1],[1,0],[-1,-1]],q=mod(t/4,6),k=q<3?q:6-q,i=Math.min(2,Math.floor(k)),f=k-i,e=f*f*(3-2*f);dx=(P[i][0]+(P[i+1][0]-P[i][0])*e)*W*.16;dy=(P[i][1]+(P[i+1][1]-P[i][1])*e)*H*.16;z=1.36}else if(a==='diagonal'){dx=s*W*.13;dy=s*H*.13}else if(a==='diagonal2'){dx=s*W*.13;dy=-s*H*.13}else if(a==='horizontal')dx=s*W*.14;else if(a==='vertical')dy=s*H*.14;
 else if(a==='zoom')z=1.18+.15*s;else if(a==='orbit'){dx=c*W*.1;dy=s*H*.1}else if(a==='eight'){dx=s*W*.12;dy=Math.sin(t*.5)*H*.1}else if(a==='pendulum')r=s*.06;else if(a==='spiral'){const q=.5+.5*Math.sin(t*.11);dx=c*W*.1*q;dy=s*H*.1*q;z=1.25+q*.12}
 else if(a==='pulse'){z=1.1+level(t)*.14}else if(a==='shake'){const l=level(t);dx=Math.sin(t*47)*W*.012*l;dy=Math.cos(t*39)*H*.012*l}else if(a==='drift'){dx=Math.sin(t*.17)*W*.08;dy=Math.cos(t*.13)*H*.08}else z=1.02;
 return{dx,dy,z,r}}
@@ -33,7 +33,7 @@ layer(s.i,t,W,H);ctx.restore();if(tr==='flash'){ctx.globalAlpha=1-q;R(0,0,W,H,'#
 const o=+$('overlayAmount').value/100;if(o){ctx.globalAlpha=o;R(0,0,W,H,$('overlayColor').value);ctx.globalAlpha=1}
 fx($('fxSelect').value,t,W,H,u,$('accentColor').value)};
 const opts=o=>o.split(',').map(x=>{const[v,n]=x.split(':');return`<option value="${v}">${n}</option>`}).join('');
-$('bgAnimation').innerHTML=opts('diagonal:Diagonal ↘↖,diagonal2:Diagonal ↗↙,horizontal:Lado a lado,vertical:Arriba y abajo,zoom:Zoom respirando,orbit:Órbita,eight:Figura en 8,spiral:Espiral,pendulum:Péndulo,drift:Flotar,pulse:Pulso al ritmo,shake:Vibrar al ritmo,none:Quieto');
+$('bgAnimation').innerHTML=opts('zigzag:Recorrido en zigzag,diagonal:Diagonal ↘↖,diagonal2:Diagonal ↗↙,horizontal:Lado a lado,vertical:Arriba y abajo,zoom:Zoom respirando,orbit:Órbita,eight:Figura en 8,spiral:Espiral,pendulum:Péndulo,drift:Flotar,pulse:Pulso al ritmo,shake:Vibrar al ritmo,none:Quieto');
 $('bgTransition').innerHTML=opts('fade:Fundido,slide:Deslizar,up:Subir,zoom:Zoom,spin:Giro,wipe:Barrido,circle:Círculo,blinds:Persianas,door:Puerta,flash:Destello,cut:Corte directo');
 $('bgTransition').insertAdjacentHTML('afterend',`<label class="field-label">Efecto de ambiente</label><select id="fxSelect">${opts('none:Ninguno,rain:Lluvia,snow:Nieve,stars:Estrellas,fireflies:Luciérnagas,bubbles:Burbujas,confetti:Confeti,rays:Rayos al ritmo')}</select><label class="field-label"><input type="checkbox" id="rotateBg"> Alternar fondos de diseño</label>`);
 ['fxSelect','rotateBg','bgAnimation','bgTransition'].forEach(i=>$(i).addEventListener('input',()=>draw()));
