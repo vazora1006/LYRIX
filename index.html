@@ -21,6 +21,10 @@
 
 Cada línea será una entrada en tu video."></textarea>
 <div class="row"><button class="btn secondary" id="autoBtn">✦ Obtener letra con IA</button><button class="btn secondary" id="sampleBtn">Ejemplo</button></div>
+<div class="silence-tools">
+<strong>Tramos sin letra</strong><p>Úsalo en intros, solos o partes instrumentales. La letra se ocultará durante ese tramo.</p>
+<div class="row"><button class="btn secondary" id="silenceStart">♪ Iniciar instrumental</button><button class="btn secondary" id="silenceEnd" disabled>■ Terminar tramo</button></div><div id="silenceList" class="silence-list"></div>
+</div>
 <div class="api-note">La transcripción automática usa Groq (Whisper). Necesitas una API key gratuita; se utiliza desde tu navegador y no se guarda en el proyecto. La voz cantada puede requerir correcciones.</div>
 <div id="keyArea" class="key-area hidden"><label for="apiKey">Groq API key</label><input id="apiKey" type="password" placeholder="gsk_..." autocomplete="off"><small>Consíguela en <a href="https://console.groq.com/keys" target="_blank" rel="noreferrer">console.groq.com/keys</a>. No la compartas.</small></div>
 <div class="divider"></div>
@@ -32,11 +36,28 @@ Cada línea será una entrada en tu video."></textarea>
 <button class="bg-choice" data-bg="noir"><span class="thumb noir"></span>Nocturno</button>
 <button class="bg-choice" data-bg="rose"><span class="thumb rose"></span>Rosa</button>
 <button class="bg-choice" data-bg="stars"><span class="thumb stars"></span>Estrellas</button>
+<button class="bg-choice" data-bg="nebula"><span class="thumb nebula"></span>Nebulosa</button>
+<button class="bg-choice" data-bg="ember"><span class="thumb ember"></span>Brasas</button>
+<button class="bg-choice" data-bg="forest"><span class="thumb forest"></span>Bosque</button>
+<button class="bg-choice" data-bg="mono"><span class="thumb mono"></span>Minimal</button>
 </div>
+<label class="field-label" for="backgroundFile">O sube tu propio fondo</label><input id="backgroundFile" type="file" accept="image/*">
+<label class="field-label" for="coverFile">Portada del sencillo (opcional)</label><input id="coverFile" type="file" accept="image/*">
+<label class="checkline"><input type="checkbox" id="showCover"> Mostrar portada en el video</label>
+<div class="divider"></div><div class="panel-head"><span class="step">04</span><div><h2>Créditos del artista</h2><p>Personaliza la firma de tu video.</p></div></div>
+<input id="songTitle" class="text-input" placeholder="Nombre de la canción">
+<input id="artistName" class="text-input" placeholder="Artista / autor">
+<input id="creditLine" class="text-input" placeholder="Ej. Escrita y producida por...">
+<label class="checkline"><input type="checkbox" id="showCredits" checked> Mostrar créditos</label>
+<div class="divider"></div><div class="panel-head"><span class="step">05</span><div><h2>Animaciones</h2><p>Movimiento para fondos y letras.</p></div></div>
+<label class="field-label" for="textAnimation">Animación de letra</label><select id="textAnimation"><option value="fade">Fundido suave</option><option value="rise">Subir y aparecer</option><option value="pop">Zoom cinematográfico</option><option value="type">Máquina de escribir</option><option value="none">Sin animación</option></select>
+<label class="field-label" for="bgAnimation">Movimiento del fondo</label><select id="bgAnimation"><option value="drift">Deriva lenta</option><option value="particles">Partículas</option><option value="pulse">Pulso de luz</option><option value="none">Estático</option></select>
 <label class="field-label" for="fontSelect">Tipografía</label><select id="fontSelect"><option value="Space Grotesk">Space Grotesk</option><option value="DM Sans">DM Sans</option><option value="Georgia">Georgia</option><option value="Arial">Arial</option></select>
 <label class="field-label" for="textColor">Color de letra</label><input id="textColor" type="color" value="#ffffff">
-<label class="field-label" for="format">Formato de video</label><select id="format"><option value="landscape">Horizontal · 16:9 (YouTube)</option><option value="portrait">Vertical · 9:16 (Reels/TikTok)</option><option value="square">Cuadrado · 1:1</option></select>
-<div class="divider"></div><div class="panel-head"><span class="step">04</span><div><h2>Exportar</h2><p>Previsualiza y crea tu video.</p></div></div>
+<label class="field-label" for="format">Formato de video</label><select id="format"><option value="landscape">Horizontal · 16:9 (YouTube)</option><option value="portrait">Vertical · 9:16 (Reels/TikTok)</option><option value="square">Cuadrado · 1:1</option><option value="custom">Resolución personalizada</option></select>
+<div id="customResolution" class="resolution hidden"><input id="customW" type="number" min="320" max="3840" value="1920" aria-label="Ancho"><span>×</span><input id="customH" type="number" min="320" max="3840" value="1080" aria-label="Alto"><button id="applyResolution" class="btn secondary">Aplicar</button></div>
+<label class="field-label" for="quality">Calidad de exportación</label><select id="quality"><option value="4000000">Rápida · 4 Mbps</option><option value="7000000" selected>Alta · 7 Mbps</option><option value="12000000">Muy alta · 12 Mbps</option></select>
+<div class="divider"></div><div class="panel-head"><span class="step">06</span><div><h2>Exportar</h2><p>Previsualiza y crea tu video.</p></div></div>
 <div class="export-info">El video se renderiza en tu navegador. Mantén esta pestaña abierta mientras se exporta.</div>
 <button id="exportBtn" class="btn primary" disabled>Crear video lyric ↗</button><div id="status" class="status"></div>
 </aside>
